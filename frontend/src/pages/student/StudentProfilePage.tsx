@@ -6,7 +6,8 @@ import { Input } from '@/components/ui/Input'
 import { PageLoader } from '@/components/ui/Feedback'
 import { ProgressBar } from '@/components/ui/ProgressBar'
 import { Select } from '@/components/ui/Select'
-import { useAuth } from '@/contexts/AuthContext'
+import { Textarea } from '@/components/ui/Textarea'
+import { useAuth } from '@/contexts/useAuth'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { type FormEvent, useEffect, useState } from 'react'
 
@@ -103,16 +104,13 @@ export default function StudentProfilePage() {
               <Input label="Kota" value={form.city} onChange={(e) => setForm((f) => ({ ...f, city: e.target.value }))} />
               <Input label="Provinsi" value={form.province} onChange={(e) => setForm((f) => ({ ...f, province: e.target.value }))} />
             </div>
-            <div>
-              <label className="mb-1.5 block text-sm font-medium text-slate-700">Bio</label>
-              <textarea
-                value={form.bio}
-                onChange={(e) => setForm((f) => ({ ...f, bio: e.target.value }))}
-                rows={3}
-                className="w-full rounded-xl border border-slate-200 px-4 py-2.5 text-sm outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
-                placeholder="Ceritakan singkat tentang dirimu dan minat karier..."
-              />
-            </div>
+            <Textarea
+              label="Bio"
+              value={form.bio}
+              onChange={(e) => setForm((f) => ({ ...f, bio: e.target.value }))}
+              rows={3}
+              placeholder="Ceritakan singkat tentang dirimu dan minat karier..."
+            />
             {message && <p className={`text-sm ${message.includes('berhasil') ? 'text-emerald-600' : 'text-rose-600'}`}>{message}</p>}
             <Button type="submit" loading={mutation.isPending}>Simpan Profil</Button>
           </form>

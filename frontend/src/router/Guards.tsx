@@ -1,4 +1,4 @@
-import { useAuth } from '@/contexts/AuthContext'
+import { useAuth } from '@/contexts/useAuth'
 import type { UserRole } from '@/types'
 import { Navigate, Outlet, useLocation } from 'react-router-dom'
 import { PageLoader } from '@/components/ui/Feedback'
