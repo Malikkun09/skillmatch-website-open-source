@@ -4,6 +4,7 @@ import { Card, CardBody } from '@/components/ui/Card'
 import { EmptyState, PageLoader } from '@/components/ui/Feedback'
 import { Input } from '@/components/ui/Input'
 import { Select } from '@/components/ui/Select'
+import { Textarea } from '@/components/ui/Textarea'
 import { Badge } from '@/components/ui/Badge'
 import { statusColor } from '@/lib/utils'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
@@ -87,16 +88,13 @@ export default function CompanyJobsPage() {
                   { value: 'part_time', label: 'Part-time' },
                 ]}
               />
-              <div>
-                <label className="mb-1.5 block text-sm font-medium text-slate-700">Deskripsi</label>
-                <textarea
-                  value={form.description}
-                  onChange={(e) => setForm((f) => ({ ...f, description: e.target.value }))}
-                  rows={4}
-                  required
-                  className="w-full rounded-xl border border-slate-200 px-4 py-2.5 text-sm outline-none focus:border-brand-500"
-                />
-              </div>
+              <Textarea
+                label="Deskripsi"
+                value={form.description}
+                onChange={(e) => setForm((f) => ({ ...f, description: e.target.value }))}
+                rows={4}
+                required
+              />
               <div className="grid gap-4 sm:grid-cols-2">
                 <Input label="Kota" value={form.city} onChange={(e) => setForm((f) => ({ ...f, city: e.target.value }))} />
                 <Input label="Provinsi" value={form.province} onChange={(e) => setForm((f) => ({ ...f, province: e.target.value }))} />

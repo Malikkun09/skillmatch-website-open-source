@@ -4,6 +4,7 @@ import { Card, CardBody } from '@/components/ui/Card'
 import { EmptyState, PageLoader } from '@/components/ui/Feedback'
 import { Input } from '@/components/ui/Input'
 import { Select } from '@/components/ui/Select'
+import { Textarea } from '@/components/ui/Textarea'
 import { Badge } from '@/components/ui/Badge'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { ExternalLink, Plus, Trash2 } from 'lucide-react'
@@ -99,15 +100,12 @@ export default function StudentPortfolioPage() {
                 ]}
               />
               <Input label="Judul" value={form.title} onChange={(e) => setForm((f) => ({ ...f, title: e.target.value }))} required />
-              <div>
-                <label className="mb-1.5 block text-sm font-medium text-slate-700">Deskripsi</label>
-                <textarea
-                  value={form.description}
-                  onChange={(e) => setForm((f) => ({ ...f, description: e.target.value }))}
-                  rows={3}
-                  className="w-full rounded-xl border border-slate-200 px-4 py-2.5 text-sm outline-none focus:border-brand-500"
-                />
-              </div>
+              <Textarea
+                label="Deskripsi"
+                value={form.description}
+                onChange={(e) => setForm((f) => ({ ...f, description: e.target.value }))}
+                rows={3}
+              />
               <Input label="Link Demo/GitHub" value={form.external_url} onChange={(e) => setForm((f) => ({ ...f, external_url: e.target.value }))} placeholder="https://github.com/..." />
               <Input label="Tech Stack (pisahkan koma)" value={form.tech_stack} onChange={(e) => setForm((f) => ({ ...f, tech_stack: e.target.value }))} placeholder="React, Laravel, MySQL" />
               <div>
